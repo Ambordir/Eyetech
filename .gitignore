@@ -1,0 +1,28 @@
+# Dependencies & build output
+node_modules/
+dist/
+.tmp-test/
+
+# Runtime SQLite database files
+server/eyetech.db
+server/eyetech.db-wal
+server/eyetech.db-shm
+*.db
+*.db-wal
+*.db-shm
+
+# Python cache & virtual environment
+__pycache__/
+*.pyc
+.venv/
+venv/
+eyetech_output.json
+
+# Environment & local certificates
+.env
+.env.local
+certs/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
