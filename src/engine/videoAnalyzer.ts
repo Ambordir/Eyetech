@@ -41,7 +41,9 @@ export function nextTimestampForLandmarker(
 
 async function getVisionFileset() {
   if (!cachedVision) {
-    cachedVision = await FilesetResolver.forVisionTasks('/mediapipe/wasm');
+    cachedVision = await FilesetResolver.forVisionTasks(
+      `${import.meta.env.BASE_URL}mediapipe/wasm`
+    );
   }
   return cachedVision;
 }
@@ -62,10 +64,12 @@ export async function createSessionFaceLandmarker(): Promise<FaceLandmarker> {
     outputFacialTransformationMatrixes: true,
   };
 
+  const modelAssetPath = `${import.meta.env.BASE_URL}mediapipe/face_landmarker.task`;
+
   try {
     return await FaceLandmarker.createFromOptions(vision, {
       baseOptions: {
-        modelAssetPath: '/mediapipe/face_landmarker.task',
+        modelAssetPath,
         delegate: 'GPU',
       },
       ...commonOptions,
@@ -73,7 +77,7 @@ export async function createSessionFaceLandmarker(): Promise<FaceLandmarker> {
   } catch {
     return await FaceLandmarker.createFromOptions(vision, {
       baseOptions: {
-        modelAssetPath: '/mediapipe/face_landmarker.task',
+        modelAssetPath,
         delegate: 'CPU',
       },
       ...commonOptions,
