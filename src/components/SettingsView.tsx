@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+﻿import React, { useEffect, useRef, useState } from 'react';
 import {
   Bell,
   Camera,
@@ -224,7 +224,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
       <div className="glass-panel rounded-2xl p-5 flex flex-wrap items-center justify-between gap-4">
         <div>
           <h2 className="text-lg font-extrabold text-white flex items-center gap-2">
-            <Settings className="w-5 h-5 text-cyan-400" />
+            <Settings className="w-5 h-5 text-blue-400" />
             <span>Settings, Threshold &amp; Kalibrasi Pengguna</span>
           </h2>
           <p className="text-xs text-slate-400 mt-0.5">
@@ -257,7 +257,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
       <div className="glass-panel rounded-2xl p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div className="space-y-1">
           <h3 className="text-sm font-bold text-white flex items-center gap-2">
-            <UserCheck className="w-4 h-4 text-cyan-400" />
+            <UserCheck className="w-4 h-4 text-blue-400" />
             <span>Profil Pengemudi / Subjek (Pengaturan &amp; Kalibrasi Terpisah)</span>
           </h3>
           <p className="text-xs text-slate-400">
@@ -307,7 +307,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
             />
             <button
               type="submit"
-              className="inline-flex items-center gap-1 px-3 py-2 rounded-xl font-bold bg-cyan-500/15 hover:bg-cyan-500/25 text-cyan-300 border border-cyan-500/35 cursor-pointer"
+              className="inline-flex items-center gap-1 px-3 py-2 rounded-xl font-bold bg-blue-500/12 hover:bg-blue-500/20 text-blue-300 border border-blue-500/30 cursor-pointer"
             >
               <Plus className="w-3.5 h-3.5" />
               <span>Tambah</span>
@@ -321,7 +321,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
             <h3 className="text-base font-bold text-white flex items-center gap-2">
-              <Sparkles className="w-4 h-4 text-cyan-400" />
+              <Sparkles className="w-4 h-4 text-blue-400" />
               <span>Kalibrasi Baseline EAR, MAR &amp; Head Pose Personal</span>
             </h3>
             <p className="text-xs text-slate-400 mt-0.5">
@@ -356,7 +356,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                 calibStep === 'closed_eyes'
               }
               onClick={runCameraCalibration}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold bg-cyan-500 hover:bg-cyan-400 text-slate-950 cursor-pointer disabled:opacity-50"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold bg-blue-600 hover:bg-blue-500 text-white cursor-pointer disabled:opacity-50"
             >
               <Camera className="w-4 h-4" />
               <span>Mulai Kalibrasi Kamera</span>
@@ -367,7 +367,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
         {/* Calibration Status & Live Preview */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
           <div className="lg:col-span-6 grid grid-cols-2 sm:grid-cols-3 gap-2.5 text-xs">
-            <div className="rounded-xl bg-slate-950/80 border border-slate-800 p-3">
+            <div className="rounded-xl bg-[#0D1117]/90 border border-white/[0.08] p-3">
               <div className="text-[10px] text-slate-400">Status Kalibrasi</div>
               <div
                 className={`font-bold mt-0.5 ${
@@ -377,31 +377,31 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                 {calibration.isCalibrated ? 'Terkalibrasi' : 'Default Sistem'}
               </div>
             </div>
-            <div className="rounded-xl bg-slate-950/80 border border-slate-800 p-3">
+            <div className="rounded-xl bg-[#0D1117]/90 border border-white/[0.08] p-3">
               <div className="text-[10px] text-slate-400">EAR Threshold Optimal</div>
-              <div className="font-mono font-bold text-cyan-300 mt-0.5">
+              <div className="font-mono font-bold text-blue-300 mt-0.5">
                 {calibration.calibratedEarThreshold.toFixed(2)}
               </div>
             </div>
-            <div className="rounded-xl bg-slate-950/80 border border-slate-800 p-3">
+            <div className="rounded-xl bg-[#0D1117]/90 border border-white/[0.08] p-3">
               <div className="text-[10px] text-slate-400">MAR Threshold Optimal</div>
               <div className="font-mono font-bold text-amber-300 mt-0.5">
                 {(calibration.calibratedMarThreshold ?? 0.60).toFixed(2)}
               </div>
             </div>
-            <div className="rounded-xl bg-slate-950/80 border border-slate-800 p-3">
+            <div className="rounded-xl bg-[#0D1117]/90 border border-white/[0.08] p-3">
               <div className="text-[10px] text-slate-400">Baseline Open / Closed EAR</div>
               <div className="font-mono font-bold text-white mt-0.5">
                 {calibration.baselineOpenEar.toFixed(3)} / {calibration.baselineClosedEar.toFixed(3)}
               </div>
             </div>
-            <div className="rounded-xl bg-slate-950/80 border border-slate-800 p-3">
+            <div className="rounded-xl bg-[#0D1117]/90 border border-white/[0.08] p-3">
               <div className="text-[10px] text-slate-400">Baseline MAR</div>
               <div className="font-mono font-bold text-white mt-0.5">
                 {calibration.baselineMar.toFixed(3)}
               </div>
             </div>
-            <div className="rounded-xl bg-slate-950/80 border border-slate-800 p-3">
+            <div className="rounded-xl bg-[#0D1117]/90 border border-white/[0.08] p-3">
               <div className="text-[10px] text-slate-400">Baseline Pitch Kepala</div>
               <div className="font-mono font-bold text-violet-300 mt-0.5">
                 {calibration.baselinePitch.toFixed(1)}°
@@ -424,7 +424,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                 className={`mt-2 p-3 rounded-xl text-xs border flex items-center justify-between gap-3 ${
                   calibStep === 'done'
                     ? 'bg-emerald-500/15 border-emerald-500/35 text-emerald-200'
-                    : 'bg-cyan-500/15 border-cyan-500/35 text-cyan-200'
+                    : 'bg-blue-500/12 border-blue-500/30 text-blue-200'
                 }`}
               >
                 <span className="flex items-center gap-2">
@@ -452,7 +452,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
         {/* Algoritma & Threshold */}
         <div className="glass-panel rounded-2xl p-5 space-y-4">
           <h3 className="text-sm font-bold text-white flex items-center gap-2">
-            <Sliders className="w-4 h-4 text-cyan-400" />
+            <Sliders className="w-4 h-4 text-blue-400" />
             <span>Ambang Batas Algoritma (EAR, MAR, PERCLOS, Head Pose)</span>
           </h3>
 
@@ -474,7 +474,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
               <div key={key} className="space-y-1">
                 <div className="flex justify-between">
                   <span className="text-slate-300">{label}</span>
-                  <span className="font-mono font-bold text-cyan-300">
+                  <span className="font-mono font-bold text-blue-300">
                     {fmt(draft[key] as number)}
                   </span>
                 </div>
@@ -521,7 +521,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
             </div>
 
             <div className="space-y-3 text-xs">
-              <label className="flex items-center justify-between p-3 rounded-xl bg-slate-950/75 border border-slate-800 cursor-pointer">
+              <label className="flex items-center justify-between p-3 rounded-xl bg-[#0D1117]/85 border border-white/[0.08] cursor-pointer">
                 <span className="text-slate-200 font-medium">Aktifkan Alarm Suara</span>
                 <input
                   type="checkbox"
@@ -536,7 +536,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
               <div className="space-y-1">
                 <div className="flex justify-between">
                   <span className="text-slate-300">Volume Alarm</span>
-                  <span className="font-mono font-bold text-cyan-300">
+                  <span className="font-mono font-bold text-blue-300">
                     {Math.round(draft.alarmVolume * 100)}%
                   </span>
                 </div>
@@ -556,7 +556,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
               <div className="space-y-1">
                 <div className="flex justify-between">
                   <span className="text-slate-300">Cooldown Alarm (detik)</span>
-                  <span className="font-mono font-bold text-cyan-300">
+                  <span className="font-mono font-bold text-blue-300">
                     {draft.alarmCooldownSec}s
                   </span>
                 </div>
@@ -581,7 +581,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
           {/* Kamera & Visualisasi Landmark */}
           <div className="glass-panel rounded-2xl p-5 space-y-4 text-xs">
             <h3 className="text-sm font-bold text-white flex items-center gap-2">
-              <Camera className="w-4 h-4 text-cyan-400" />
+              <Camera className="w-4 h-4 text-blue-400" />
               <span>Perangkat Kamera &amp; Visualisasi Landmark</span>
             </h3>
 
@@ -655,7 +655,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
               ).map(([key, label]) => (
                 <label
                   key={key}
-                  className="flex items-center gap-2 px-2.5 py-2 rounded-lg bg-slate-950/70 border border-slate-800 cursor-pointer"
+                  className="flex items-center gap-2 px-2.5 py-2 rounded-lg bg-[#0D1117]/85 border border-white/[0.08] cursor-pointer"
                 >
                   <input
                     type="checkbox"

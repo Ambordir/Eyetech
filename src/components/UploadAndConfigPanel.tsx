@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+﻿import React, { useEffect, useRef, useState } from 'react';
 import {
   AlertCircle,
   Camera,
@@ -108,7 +108,7 @@ export const UploadAndConfigPanel: React.FC<UploadAndConfigPanelProps> = ({
       <div className="relative overflow-hidden rounded-3xl hero-aurora p-6 sm:p-7 bg-tech-grid">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
           <div className="max-w-3xl space-y-2">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/25 text-cyan-300 text-xs font-semibold">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/10 border border-blue-500/25 text-blue-300 text-xs font-semibold">
               <Cpu className="w-3.5 h-3.5" />
               <span>Upload Video Detection • EAR, MAR, PERCLOS, Blink &amp; Head Pose</span>
             </div>
@@ -126,9 +126,9 @@ export const UploadAndConfigPanel: React.FC<UploadAndConfigPanelProps> = ({
               type="button"
               disabled={isBusy}
               onClick={onRunDemo}
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-cyan-500/15 hover:bg-cyan-500/25 text-cyan-200 border border-cyan-500/35 cursor-pointer disabled:opacity-50"
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-blue-500/12 hover:bg-blue-500/20 text-blue-200 border border-blue-500/30 cursor-pointer disabled:opacity-50"
             >
-              <Sparkles className="w-4 h-4 text-cyan-400" />
+              <Sparkles className="w-4 h-4 text-blue-400" />
               <span>Demo Simulasi (24 dtk)</span>
             </button>
             <button
@@ -167,15 +167,15 @@ export const UploadAndConfigPanel: React.FC<UploadAndConfigPanelProps> = ({
                 </button>
               </div>
 
-              <div className="relative aspect-video w-full rounded-xl overflow-hidden bg-slate-950 border border-slate-800 flex items-center justify-center">
+              <div className="relative aspect-video w-full rounded-xl overflow-hidden bg-slate-950 border border-white/[0.08] flex items-center justify-center">
                 <canvas
                   ref={previewCanvasRef}
                   className="w-full h-full object-contain"
                 />
                 {progress.stage === 'loading_model' && (
-                  <div className="absolute inset-0 bg-slate-950/80 flex flex-col items-center justify-center gap-3 text-center p-4">
+                  <div className="absolute inset-0 bg-[#0D1117]/90 flex flex-col items-center justify-center gap-3 text-center p-4">
                     <div className="w-10 h-10 rounded-full border-2 border-cyan-400 border-t-transparent animate-spin" />
-                    <p className="text-sm font-medium text-cyan-200">
+                    <p className="text-sm font-medium text-blue-200">
                       {progress.message}
                     </p>
                   </div>
@@ -185,7 +185,7 @@ export const UploadAndConfigPanel: React.FC<UploadAndConfigPanelProps> = ({
               <div className="space-y-2.5">
                 <div className="flex items-center justify-between text-xs">
                   <span className="text-slate-300 font-medium">{progress.message}</span>
-                  <span className="font-mono font-bold text-cyan-400">
+                  <span className="font-mono font-bold text-blue-400">
                     {progress.percent}%
                   </span>
                 </div>
@@ -198,7 +198,7 @@ export const UploadAndConfigPanel: React.FC<UploadAndConfigPanelProps> = ({
 
                 {livePreviewMetric && (
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-1">
-                    <div className="rounded-xl bg-slate-950/90 border border-slate-800 px-3 py-2">
+                    <div className="rounded-xl bg-[#0D1117]/95 border border-white/[0.08] px-3 py-2">
                       <div className="text-[10px] text-slate-400">EAR (Smoothed)</div>
                       <div
                         className={`text-sm font-mono font-bold ${
@@ -212,13 +212,13 @@ export const UploadAndConfigPanel: React.FC<UploadAndConfigPanelProps> = ({
                           : '---'}
                       </div>
                     </div>
-                    <div className="rounded-xl bg-slate-950/90 border border-slate-800 px-3 py-2">
+                    <div className="rounded-xl bg-[#0D1117]/95 border border-white/[0.08] px-3 py-2">
                       <div className="text-[10px] text-slate-400">MAR (Smoothed)</div>
                       <div
                         className={`text-sm font-mono font-bold ${
                           livePreviewMetric.isMouthOpen
                             ? 'text-amber-400'
-                            : 'text-cyan-400'
+                            : 'text-blue-400'
                         }`}
                       >
                         {livePreviewMetric.faceDetected
@@ -226,13 +226,13 @@ export const UploadAndConfigPanel: React.FC<UploadAndConfigPanelProps> = ({
                           : '---'}
                       </div>
                     </div>
-                    <div className="rounded-xl bg-slate-950/90 border border-slate-800 px-3 py-2">
+                    <div className="rounded-xl bg-[#0D1117]/95 border border-white/[0.08] px-3 py-2">
                       <div className="text-[10px] text-slate-400">PERCLOS</div>
                       <div className="text-sm font-mono font-bold text-violet-300">
                         {livePreviewMetric.rollingPerclos.toFixed(1)}%
                       </div>
                     </div>
-                    <div className="rounded-xl bg-slate-950/90 border border-slate-800 px-3 py-2">
+                    <div className="rounded-xl bg-[#0D1117]/95 border border-white/[0.08] px-3 py-2">
                       <div className="text-[10px] text-slate-400">Head Pose</div>
                       <div className="text-sm font-mono font-bold text-slate-100">
                         {livePreviewMetric.headPose.direction}
@@ -246,7 +246,7 @@ export const UploadAndConfigPanel: React.FC<UploadAndConfigPanelProps> = ({
             <div className="glass-panel rounded-2xl p-5 sm:p-6 flex flex-col gap-4 h-full">
               <div className="flex items-center justify-between">
                 <h3 className="text-base font-bold text-white flex items-center gap-2">
-                  <UploadCloud className="w-5 h-5 text-cyan-400" />
+                  <UploadCloud className="w-5 h-5 text-blue-400" />
                   <span>Unggah &amp; Pratinjau Video Digital</span>
                 </h3>
                 <span className="text-[11px] font-mono text-slate-400">
@@ -269,7 +269,7 @@ export const UploadAndConfigPanel: React.FC<UploadAndConfigPanelProps> = ({
                 onClick={() => inputRef.current?.click()}
                 className={`border-2 border-dashed rounded-2xl p-6 text-center transition-all cursor-pointer ${
                   isDragging
-                    ? 'border-cyan-400 bg-cyan-500/10'
+                    ? 'border-cyan-400 bg-blue-500/10'
                     : selectedFile
                       ? 'border-emerald-500/45 bg-emerald-500/5 hover:border-emerald-400'
                       : 'border-slate-700 bg-slate-950/50 hover:border-cyan-500/50 hover:bg-slate-900'
@@ -309,18 +309,18 @@ export const UploadAndConfigPanel: React.FC<UploadAndConfigPanelProps> = ({
                         </p>
                       </div>
                     </div>
-                    <span className="text-xs text-cyan-400 font-semibold shrink-0">
+                    <span className="text-xs text-blue-400 font-semibold shrink-0">
                       Ganti File
                     </span>
                   </div>
                 ) : (
                   <div className="space-y-2.5 py-4">
-                    <div className="w-14 h-14 mx-auto rounded-2xl bg-cyan-500/10 border border-cyan-500/25 flex items-center justify-center">
-                      <UploadCloud className="w-7 h-7 text-cyan-400" />
+                    <div className="w-14 h-14 mx-auto rounded-2xl bg-blue-500/10 border border-blue-500/25 flex items-center justify-center">
+                      <UploadCloud className="w-7 h-7 text-blue-400" />
                     </div>
                     <p className="text-sm font-semibold text-slate-200">
                       Seret &amp; lepas file video di sini, atau{' '}
-                      <span className="text-cyan-400 underline">pilih file</span>
+                      <span className="text-blue-400 underline">pilih file</span>
                     </p>
                     <p className="text-xs text-slate-500">
                       Format didukung: MP4, AVI, MOV, WebM (Maks. 500 MB)
@@ -343,7 +343,7 @@ export const UploadAndConfigPanel: React.FC<UploadAndConfigPanelProps> = ({
                       </span>
                     )}
                   </div>
-                  <div className="rounded-xl overflow-hidden border border-slate-800 bg-black aspect-video">
+                  <div className="rounded-xl overflow-hidden border border-white/[0.08] bg-black aspect-video">
                     <video
                       src={previewUrl}
                       controls
@@ -386,7 +386,7 @@ export const UploadAndConfigPanel: React.FC<UploadAndConfigPanelProps> = ({
         <div className="lg:col-span-5 glass-panel rounded-2xl p-5 sm:p-6 space-y-4">
           <div className="flex items-center justify-between">
             <h3 className="text-base font-bold text-white flex items-center gap-2">
-              <Sliders className="w-4 h-4 text-cyan-400" />
+              <Sliders className="w-4 h-4 text-blue-400" />
               <span>Parameter Analisis Cepat</span>
             </h3>
             <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-slate-800 text-slate-400">
@@ -462,7 +462,7 @@ export const UploadAndConfigPanel: React.FC<UploadAndConfigPanelProps> = ({
             </div>
 
             <div className="grid grid-cols-2 gap-2.5">
-              <div className="rounded-xl bg-slate-950/70 border border-slate-800 p-2.5 space-y-1">
+              <div className="rounded-xl bg-[#0D1117]/85 border border-white/[0.08] p-2.5 space-y-1">
                 <div className="flex justify-between text-[11px]">
                   <span className="text-slate-400">Min. Mata</span>
                   <span className="font-mono font-bold text-slate-200">
@@ -486,7 +486,7 @@ export const UploadAndConfigPanel: React.FC<UploadAndConfigPanelProps> = ({
                 />
               </div>
 
-              <div className="rounded-xl bg-slate-950/70 border border-slate-800 p-2.5 space-y-1">
+              <div className="rounded-xl bg-[#0D1117]/85 border border-white/[0.08] p-2.5 space-y-1">
                 <div className="flex justify-between text-[11px]">
                   <span className="text-slate-400">Min. Menguap</span>
                   <span className="font-mono font-bold text-slate-200">
@@ -513,7 +513,7 @@ export const UploadAndConfigPanel: React.FC<UploadAndConfigPanelProps> = ({
 
             <div className="flex items-center justify-between gap-2 pt-1">
               <span className="text-xs text-slate-300">Laju Sampling Analisis (FPS)</span>
-              <div className="flex items-center gap-1 bg-slate-950 p-1 rounded-lg border border-slate-800">
+              <div className="flex items-center gap-1 bg-slate-950 p-1 rounded-lg border border-white/[0.08]">
                 {[8, 12, 15, 20].map((fps) => (
                   <button
                     key={fps}
@@ -522,7 +522,7 @@ export const UploadAndConfigPanel: React.FC<UploadAndConfigPanelProps> = ({
                     onClick={() => onChangeConfig({ ...config, sampleFps: fps })}
                     className={`px-2.5 py-1 rounded-md text-xs font-mono font-semibold cursor-pointer ${
                       config.sampleFps === fps
-                        ? 'bg-cyan-500/20 text-cyan-300 border border-cyan-500/35'
+                        ? 'bg-blue-500/18 text-blue-300 border border-blue-500/30'
                         : 'text-slate-400 hover:text-slate-200'
                     }`}
                   >
@@ -532,7 +532,7 @@ export const UploadAndConfigPanel: React.FC<UploadAndConfigPanelProps> = ({
               </div>
             </div>
 
-            <div className="pt-2 border-t border-slate-800/80 grid grid-cols-2 gap-2 text-xs">
+            <div className="pt-2 border-t border-white/[0.07] grid grid-cols-2 gap-2 text-xs">
               {(
                 [
                   ['showFaceMesh', 'Face Mesh Oval'],
@@ -543,7 +543,7 @@ export const UploadAndConfigPanel: React.FC<UploadAndConfigPanelProps> = ({
               ).map(([key, label]) => (
                 <label
                   key={key}
-                  className="flex items-center gap-2 px-2.5 py-2 rounded-lg bg-slate-950/60 border border-slate-800 cursor-pointer hover:border-slate-700"
+                  className="flex items-center gap-2 px-2.5 py-2 rounded-lg bg-[#0D1117]/80 border border-white/[0.08] cursor-pointer hover:border-slate-700"
                 >
                   <input
                     type="checkbox"

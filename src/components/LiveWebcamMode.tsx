@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useRef, useState } from 'react';
+﻿import React, { useCallback, useEffect, useRef, useState } from 'react';
 import {
   AlertTriangle,
   Bell,
@@ -743,7 +743,7 @@ export const LiveWebcamMode: React.FC<LiveWebcamModeProps> = ({
           <div className="space-y-1">
             <div className="flex flex-wrap items-center gap-2.5">
               <h2 className="text-lg font-extrabold text-white flex items-center gap-2">
-                <Camera className="w-5 h-5 text-cyan-400" />
+                <Camera className="w-5 h-5 text-blue-400" />
                 <span>Real-Time Camera Detection</span>
               </h2>
               <span
@@ -751,7 +751,7 @@ export const LiveWebcamMode: React.FC<LiveWebcamModeProps> = ({
                   connState === 'connected'
                     ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/35'
                     : connState === 'connecting'
-                      ? 'bg-cyan-500/15 text-cyan-300 border-cyan-500/35'
+                      ? 'bg-blue-500/12 text-blue-300 border-blue-500/30'
                       : connState === 'error' || connState === 'disconnected'
                         ? 'bg-rose-500/15 text-rose-300 border-rose-500/35'
                         : 'bg-slate-800 text-slate-400 border-slate-700'
@@ -851,7 +851,7 @@ export const LiveWebcamMode: React.FC<LiveWebcamModeProps> = ({
                   className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl font-bold text-xs cursor-pointer ${
                     isRecordingClip
                       ? 'bg-rose-500 text-white animate-pulse'
-                      : 'bg-cyan-500/15 text-cyan-300 border border-cyan-500/35 hover:bg-cyan-500/25'
+                      : 'bg-blue-500/12 text-blue-300 border border-blue-500/30 hover:bg-blue-500/20'
                   }`}
                 >
                   {isRecordingClip ? (
@@ -927,7 +927,7 @@ export const LiveWebcamMode: React.FC<LiveWebcamModeProps> = ({
               />
               {!isActive && (
                 <div className="text-center space-y-3 p-8">
-                  <div className="w-16 h-16 mx-auto rounded-2xl bg-slate-900 border border-slate-800 flex items-center justify-center">
+                  <div className="w-16 h-16 mx-auto rounded-2xl bg-slate-900 border border-white/[0.08] flex items-center justify-center">
                     <Video className="w-8 h-8 text-slate-600" />
                   </div>
                   <p className="text-sm font-semibold text-slate-300">
@@ -995,7 +995,7 @@ export const LiveWebcamMode: React.FC<LiveWebcamModeProps> = ({
             <div className="glass-card rounded-xl p-3.5 space-y-1.5">
               <div className="flex justify-between text-[11px] text-slate-400">
                 <span className="flex items-center gap-1">
-                  <Eye className="w-3.5 h-3.5 text-cyan-400" /> EAR Live
+                  <Eye className="w-3.5 h-3.5 text-blue-400" /> EAR Live
                 </span>
                 <span className="font-mono">&lt;{config.earThreshold.toFixed(2)}</span>
               </div>
@@ -1028,7 +1028,7 @@ export const LiveWebcamMode: React.FC<LiveWebcamModeProps> = ({
               </div>
               <div
                 className={`text-2xl font-mono font-extrabold ${
-                  liveMetric?.isMouthOpen ? 'text-amber-400' : 'text-cyan-300'
+                  liveMetric?.isMouthOpen ? 'text-amber-400' : 'text-blue-300'
                 }`}
               >
                 {liveMetric?.faceDetected ? liveMetric.mar.toFixed(3) : '---'}
@@ -1101,19 +1101,19 @@ export const LiveWebcamMode: React.FC<LiveWebcamModeProps> = ({
                 </span>
               </div>
               <div className="grid grid-cols-3 gap-2 text-center font-mono text-xs">
-                <div className="rounded-lg bg-slate-900 border border-slate-800 py-1.5">
+                <div className="rounded-lg bg-slate-900 border border-white/[0.08] py-1.5">
                   <div className="text-[10px] text-slate-500">Pitch</div>
                   <div className="font-bold text-white">
                     {liveMetric?.headPose.pitch.toFixed(1) ?? '0.0'}°
                   </div>
                 </div>
-                <div className="rounded-lg bg-slate-900 border border-slate-800 py-1.5">
+                <div className="rounded-lg bg-slate-900 border border-white/[0.08] py-1.5">
                   <div className="text-[10px] text-slate-500">Yaw</div>
                   <div className="font-bold text-white">
                     {liveMetric?.headPose.yaw.toFixed(1) ?? '0.0'}°
                   </div>
                 </div>
-                <div className="rounded-lg bg-slate-900 border border-slate-800 py-1.5">
+                <div className="rounded-lg bg-slate-900 border border-white/[0.08] py-1.5">
                   <div className="text-[10px] text-slate-500">Roll</div>
                   <div className="font-bold text-white">
                     {liveMetric?.headPose.roll.toFixed(1) ?? '0.0'}°
@@ -1134,7 +1134,7 @@ export const LiveWebcamMode: React.FC<LiveWebcamModeProps> = ({
                 </span>
               </div>
 
-              <div className="pt-2 border-t border-slate-800/80 text-[11px]">
+              <div className="pt-2 border-t border-white/[0.07] text-[11px]">
                 <div className="text-slate-400 mb-1">Validasi Kondisi Wajah:</div>
                 {liveMetric?.validation ? (
                   <div

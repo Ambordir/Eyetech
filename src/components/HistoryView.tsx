@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+﻿import React, { useEffect, useMemo, useState } from 'react';
 import {
   BarChart3,
   Calendar,
@@ -121,7 +121,7 @@ export const HistoryView: React.FC<HistoryViewProps> = ({
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
             <h2 className="text-lg font-extrabold text-white flex items-center gap-2">
-              <History className="w-5 h-5 text-cyan-400" />
+              <History className="w-5 h-5 text-blue-400" />
               <span>Session Management &amp; Riwayat Pemeriksaan ({filtered.length})</span>
             </h2>
             <p className="text-xs text-slate-400 mt-0.5">
@@ -212,7 +212,7 @@ export const HistoryView: React.FC<HistoryViewProps> = ({
       {compareSessions.length >= 2 && (
         <div className="glass-panel rounded-2xl border-cyan-400/35 p-5 space-y-4">
           <div className="flex items-center justify-between">
-            <h3 className="text-sm font-bold text-cyan-300 flex items-center gap-2">
+            <h3 className="text-sm font-bold text-blue-300 flex items-center gap-2">
               <GitCompare className="w-4 h-4" />
               <span>Perbandingan {compareSessions.length} Sesi Terpilih</span>
             </h3>
@@ -231,7 +231,7 @@ export const HistoryView: React.FC<HistoryViewProps> = ({
                 <tr>
                   <th className="px-4 py-2.5">Metrik</th>
                   {compareSessions.map((s) => (
-                    <th key={s.sessionId} className="px-4 py-2.5 font-mono text-cyan-300">
+                    <th key={s.sessionId} className="px-4 py-2.5 font-mono text-blue-300">
                       {s.sessionId}
                     </th>
                   ))}
@@ -281,7 +281,7 @@ export const HistoryView: React.FC<HistoryViewProps> = ({
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="bg-slate-950/70 text-slate-400 uppercase text-[10px]">
+              <thead className="bg-[#0D1117]/85 text-slate-400 uppercase text-[10px]">
                 <tr>
                   <th className="px-3 py-3 text-center">Banding</th>
                   <th className="px-4 py-3">Session ID &amp; Sumber</th>
@@ -312,7 +312,7 @@ export const HistoryView: React.FC<HistoryViewProps> = ({
                         />
                       </td>
                       <td className="px-4 py-3">
-                        <div className="font-mono font-bold text-cyan-300">
+                        <div className="font-mono font-bold text-blue-300">
                           {s.sessionId}
                         </div>
                         <div className="text-[10px] text-slate-400 truncate max-w-[200px]">
@@ -354,7 +354,7 @@ export const HistoryView: React.FC<HistoryViewProps> = ({
                             type="button"
                             onClick={() => onOpenSession(s.sessionId)}
                             title="Lihat Detail & Grafik"
-                            className="p-1.5 rounded-lg bg-slate-800 hover:bg-cyan-500/20 text-cyan-300 cursor-pointer"
+                            className="p-1.5 rounded-lg bg-slate-800 hover:bg-blue-500/18 text-blue-300 cursor-pointer"
                           >
                             <BarChart3 className="w-3.5 h-3.5" />
                           </button>

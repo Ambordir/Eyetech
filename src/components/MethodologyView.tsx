@@ -1,4 +1,4 @@
-import React from 'react';
+﻿import React from 'react';
 import {
   ArrowRight,
   BookOpen,
@@ -19,7 +19,7 @@ export const MethodologyView: React.FC = () => {
       step: '01',
       title: 'Video / Live Camera',
       desc: 'Input video digital (MP4/AVI/MOV/WebM) atau streaming webcam real-time.',
-      icon: <Layers className="w-5 h-5 text-cyan-400" />,
+      icon: <Layers className="w-5 h-5 text-blue-400" />,
     },
     {
       step: '02',
@@ -51,7 +51,7 @@ export const MethodologyView: React.FC = () => {
     <div className="space-y-6">
       {/* Header Card */}
       <div className="rounded-3xl hero-aurora p-6 sm:p-7 space-y-3 bg-tech-grid">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/25 text-cyan-300 text-xs font-semibold">
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/10 border border-blue-500/25 text-blue-300 text-xs font-semibold">
           <BookOpen className="w-3.5 h-3.5" />
           <span>Tentang EyeTech v2.0 &amp; Metodologi Computer Vision</span>
         </div>
@@ -60,7 +60,7 @@ export const MethodologyView: React.FC = () => {
           Menggunakan EAR, MAR, PERCLOS, dan Head Pose Estimation
         </h1>
         <p className="text-sm text-slate-400 leading-relaxed max-w-4xl">
-          <strong className="text-cyan-300">EyeTech</strong> menganalisis kondisi kelopak
+          <strong className="text-blue-300">EyeTech</strong> menganalisis kondisi kelopak
           mata, bukaan mulut, frekuensi kedipan, dan orientasi kepala menggunakan{' '}
           <strong>MediaPipe Face Mesh (478 landmark 3D)</strong>. Sistem menggabungkan
           analisis temporal multi-indikator sehingga tidak menetapkan kantuk hanya dari
@@ -80,7 +80,7 @@ export const MethodologyView: React.FC = () => {
               className="relative glass-card glass-card-hover rounded-xl p-4 space-y-2"
             >
               <div className="flex items-center justify-between">
-                <span className="text-xs font-mono font-bold text-cyan-400">
+                <span className="text-xs font-mono font-bold text-blue-400">
                   TAHAP {p.step}
                 </span>
                 {p.icon}
@@ -100,7 +100,7 @@ export const MethodologyView: React.FC = () => {
         <div className="glass-panel rounded-2xl p-6 space-y-4">
           <div className="flex items-center justify-between">
             <h2 className="text-base font-bold text-white flex items-center gap-2">
-              <Eye className="w-5 h-5 text-cyan-400" />
+              <Eye className="w-5 h-5 text-blue-400" />
               <span>Eye Aspect Ratio (EAR) &amp; Temporal Smoothing</span>
             </h2>
             <span className="text-[11px] font-mono text-slate-400">
@@ -108,7 +108,7 @@ export const MethodologyView: React.FC = () => {
             </span>
           </div>
 
-          <div className="rounded-xl bg-slate-950 border border-slate-800 p-4 flex items-center justify-center">
+          <div className="rounded-xl bg-slate-950 border border-white/[0.08] p-4 flex items-center justify-center">
             <svg viewBox="0 0 360 140" className="w-full max-w-sm h-32">
               <path
                 d="M 45 70 Q 180 8 315 70 Q 180 132 45 70 Z"
@@ -137,7 +137,7 @@ export const MethodologyView: React.FC = () => {
             </svg>
           </div>
 
-          <div className="rounded-xl bg-slate-950/90 border border-slate-800 p-3.5 font-mono text-xs text-cyan-300 text-center">
+          <div className="rounded-xl bg-[#0D1117]/95 border border-white/[0.08] p-3.5 font-mono text-xs text-blue-300 text-center">
             EAR = ( ||P2 − P6|| + ||P3 − P5|| ) / ( 2 × ||P1 − P4|| )
           </div>
           <p className="text-xs text-slate-400 leading-relaxed">
@@ -158,7 +158,7 @@ export const MethodologyView: React.FC = () => {
             </span>
           </div>
 
-          <div className="rounded-xl bg-slate-950 border border-slate-800 p-4 flex items-center justify-center">
+          <div className="rounded-xl bg-slate-950 border border-white/[0.08] p-4 flex items-center justify-center">
             <svg viewBox="0 0 360 140" className="w-full max-w-sm h-32">
               <path
                 d="M 55 70 Q 180 6 305 70 Q 180 134 55 70 Z"
@@ -190,7 +190,7 @@ export const MethodologyView: React.FC = () => {
             </svg>
           </div>
 
-          <div className="rounded-xl bg-slate-950/90 border border-slate-800 p-3.5 font-mono text-xs text-amber-300 text-center">
+          <div className="rounded-xl bg-[#0D1117]/95 border border-white/[0.08] p-3.5 font-mono text-xs text-amber-300 text-center">
             MAR = ( ||M2−M8|| + ||M3−M7|| + ||M4−M6|| ) / ( 2 × ||M1−M5|| )
           </div>
           <p className="text-xs text-slate-400 leading-relaxed">
@@ -231,16 +231,16 @@ export const MethodologyView: React.FC = () => {
 
         <div className="glass-panel rounded-2xl p-6 space-y-3">
           <h2 className="text-base font-bold text-white flex items-center gap-2">
-            <Database className="w-5 h-5 text-cyan-400" />
+            <Database className="w-5 h-5 text-blue-400" />
             <span>REST API Backend &amp; Skema SQLite</span>
           </h2>
-          <div className="rounded-xl bg-slate-950 border border-slate-800 p-3.5 font-mono text-[11px] text-slate-300 space-y-1">
+          <div className="rounded-xl bg-slate-950 border border-white/[0.08] p-3.5 font-mono text-[11px] text-slate-300 space-y-1">
             <div><span className="text-emerald-400">GET</span>    /api/health &amp; /api/dashboard/stats</div>
             <div><span className="text-emerald-400">GET</span>    /api/sessions (?q, ?date, ?method)</div>
-            <div><span className="text-cyan-400">POST</span>   /api/sessions (Simpan sesi, frames, alerts)</div>
+            <div><span className="text-blue-400">POST</span>   /api/sessions (Simpan sesi, frames, alerts)</div>
             <div><span className="text-rose-400">DELETE</span> /api/sessions/:id (Hapus sesi cascade)</div>
             <div><span className="text-amber-400">PUT</span>    /api/settings &amp; /api/calibration</div>
-            <div><span className="text-cyan-400">POST</span>   /api/evaluations (Data uji ground truth)</div>
+            <div><span className="text-blue-400">POST</span>   /api/evaluations (Data uji ground truth)</div>
           </div>
           <p className="text-[11px] text-slate-400">
             7 Tabel SQLite relasional: <code>sessions</code>, <code>detection_results</code>,{' '}

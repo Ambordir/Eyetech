@@ -115,8 +115,8 @@ const EMPTY_STATS: DashboardAggregateStats = {
 };
 
 const PageLoader: React.FC = () => (
-  <div className="glass-panel rounded-2xl p-10 flex items-center justify-center gap-3 text-xs text-slate-300">
-    <span className="w-4 h-4 rounded-full border-2 border-cyan-400 border-t-transparent animate-spin" />
+  <div className="glass-panel rounded-xl p-10 flex items-center justify-center gap-3 text-xs text-slate-300">
+    <span className="w-4 h-4 rounded-full border-2 border-blue-500 border-t-transparent animate-spin" />
     <span>Memuat modul tampilan...</span>
   </div>
 );
@@ -668,8 +668,8 @@ export function App() {
                 />
               </div>
             ) : (
-              <div className="rounded-2xl border border-dashed border-slate-800 bg-slate-900/60 p-12 text-center space-y-3">
-                <p className="text-base font-bold text-white">
+              <div className="rounded-xl border border-dashed border-white/[0.1] bg-[#121720] p-12 text-center space-y-3">
+                <p className="text-base font-semibold text-white">
                   Belum Ada Data Sesi untuk Ditampilkan pada 7 Grafik Analitik
                 </p>
                 <p className="text-xs text-slate-400 max-w-md mx-auto">
@@ -680,14 +680,14 @@ export function App() {
                   <button
                     type="button"
                     onClick={handleRunDemo}
-                    className="px-4 py-2 rounded-xl text-xs font-bold bg-cyan-500 text-slate-950 cursor-pointer"
+                    className="btn-primary-glow px-4 py-2 rounded-lg text-xs cursor-pointer"
                   >
                     Jalankan Demo Simulasi
                   </button>
                   <button
                     type="button"
                     onClick={() => setActivePage('history')}
-                    className="px-4 py-2 rounded-xl text-xs font-semibold bg-slate-800 text-slate-200 border border-slate-700 cursor-pointer"
+                    className="px-4 py-2 rounded-lg text-xs font-medium bg-white/[0.05] hover:bg-white/[0.09] text-slate-200 border border-white/[0.1] cursor-pointer"
                   >
                     Buka History
                   </button>

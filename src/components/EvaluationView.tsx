@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+﻿import React, { useMemo, useState } from 'react';
 import {
   Download,
   FlaskConical,
@@ -175,7 +175,7 @@ export const EvaluationView: React.FC<EvaluationViewProps> = ({
       <div className="glass-panel rounded-2xl p-5 flex flex-wrap items-center justify-between gap-4">
         <div>
           <h2 className="text-lg font-extrabold text-white flex items-center gap-2">
-            <FlaskConical className="w-5 h-5 text-cyan-400" />
+            <FlaskConical className="w-5 h-5 text-blue-400" />
             <span>Modul Evaluasi Performa &amp; Pengujian Penelitian</span>
           </h2>
           <p className="text-xs text-slate-400 mt-0.5">
@@ -200,12 +200,12 @@ export const EvaluationView: React.FC<EvaluationViewProps> = ({
         {/* Metrics Cards */}
         <div className="xl:col-span-7 grid grid-cols-2 sm:grid-cols-4 gap-3">
           {[
-            { label: 'Accuracy', value: metrics.total ? `${metrics.accuracy}%` : 'N/A', color: 'text-cyan-300' },
+            { label: 'Accuracy', value: metrics.total ? `${metrics.accuracy}%` : 'N/A', color: 'text-blue-300' },
             { label: 'Precision', value: metrics.total ? `${metrics.precision}%` : 'N/A', color: 'text-emerald-300' },
             { label: 'Recall', value: metrics.total ? `${metrics.recall}%` : 'N/A', color: 'text-blue-300' },
             { label: 'F1-Score', value: metrics.total ? `${metrics.f1Score}%` : 'N/A', color: 'text-violet-300' },
             { label: 'Total Sampel Uji', value: String(metrics.total), color: 'text-white' },
-            { label: 'Rata-rata FPS', value: metrics.total ? `${metrics.avgFps}` : 'N/A', color: 'text-cyan-400' },
+            { label: 'Rata-rata FPS', value: metrics.total ? `${metrics.avgFps}` : 'N/A', color: 'text-blue-400' },
             { label: 'Waktu Proses/Frame', value: metrics.total ? `${metrics.avgProcessingTimeMs} ms` : 'N/A', color: 'text-amber-300' },
             { label: 'Detection Success', value: metrics.total ? `${metrics.avgDetectionSuccessRate}%` : 'N/A', color: 'text-emerald-400' },
           ].map((m) => (
@@ -254,9 +254,9 @@ export const EvaluationView: React.FC<EvaluationViewProps> = ({
                 {metrics.fp}
               </div>
             </div>
-            <div className="rounded-xl bg-cyan-500/15 border border-cyan-500/35 p-3">
-              <div className="text-[10px] text-cyan-300">True Negative (TN)</div>
-              <div className="text-2xl font-mono font-extrabold text-cyan-300">
+            <div className="rounded-xl bg-blue-500/12 border border-blue-500/30 p-3">
+              <div className="text-[10px] text-blue-300">True Negative (TN)</div>
+              <div className="text-2xl font-mono font-extrabold text-blue-300">
                 {metrics.tn}
               </div>
             </div>
@@ -269,7 +269,7 @@ export const EvaluationView: React.FC<EvaluationViewProps> = ({
         {/* Impor dari Sesi Tersimpan */}
         <div className="lg:col-span-5 glass-panel rounded-2xl p-5 space-y-4">
           <h3 className="text-sm font-bold text-white flex items-center gap-2">
-            <Import className="w-4 h-4 text-cyan-400" />
+            <Import className="w-4 h-4 text-blue-400" />
             <span>Impor dari Sesi Pemeriksaan Nyata</span>
           </h3>
           <p className="text-xs text-slate-400">
@@ -322,7 +322,7 @@ export const EvaluationView: React.FC<EvaluationViewProps> = ({
               type="button"
               disabled={!importSessionId}
               onClick={handleImportFromSession}
-              className="w-full py-2.5 rounded-xl font-bold bg-cyan-500 hover:bg-cyan-400 text-slate-950 disabled:opacity-40 cursor-pointer"
+              className="w-full py-2.5 rounded-xl font-bold bg-blue-600 hover:bg-blue-500 text-white disabled:opacity-40 cursor-pointer"
             >
               Tambahkan Sesi ke Dataset Evaluasi
             </button>
@@ -425,14 +425,14 @@ export const EvaluationView: React.FC<EvaluationViewProps> = ({
       {/* Ringkasan Per Kondisi Pengujian */}
       {byCondition.length > 0 && (
         <div className="glass-panel rounded-2xl overflow-hidden">
-          <div className="px-5 py-3.5 border-b border-slate-800">
+          <div className="px-5 py-3.5 border-b border-white/[0.08]">
             <h3 className="text-sm font-bold text-white">
               Performa Berdasarkan Kondisi Pengujian
             </h3>
           </div>
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="bg-slate-950/70 text-slate-400 uppercase text-[10px]">
+              <thead className="bg-[#0D1117]/85 text-slate-400 uppercase text-[10px]">
                 <tr>
                   <th className="px-4 py-2.5">Kondisi Uji</th>
                   <th className="px-4 py-2.5">Sampel</th>
@@ -448,7 +448,7 @@ export const EvaluationView: React.FC<EvaluationViewProps> = ({
                   <tr key={r.condition}>
                     <td className="px-4 py-2.5 font-semibold text-white">{r.condition}</td>
                     <td className="px-4 py-2.5 font-mono text-slate-300">{r.metrics.total}</td>
-                    <td className="px-4 py-2.5 font-mono text-cyan-300">{r.metrics.accuracy}%</td>
+                    <td className="px-4 py-2.5 font-mono text-blue-300">{r.metrics.accuracy}%</td>
                     <td className="px-4 py-2.5 font-mono text-emerald-300">{r.metrics.precision}%</td>
                     <td className="px-4 py-2.5 font-mono text-blue-300">{r.metrics.recall}%</td>
                     <td className="px-4 py-2.5 font-mono text-violet-300">{r.metrics.f1Score}%</td>
@@ -463,7 +463,7 @@ export const EvaluationView: React.FC<EvaluationViewProps> = ({
 
       {/* Daftar Sampel Uji */}
       <div className="glass-panel rounded-2xl overflow-hidden">
-        <div className="px-5 py-3.5 border-b border-slate-800">
+        <div className="px-5 py-3.5 border-b border-white/[0.08]">
           <h3 className="text-sm font-bold text-white">
             Daftar Sampel Ground Truth ({samples.length})
           </h3>
@@ -477,7 +477,7 @@ export const EvaluationView: React.FC<EvaluationViewProps> = ({
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="bg-slate-950/70 text-slate-400 uppercase text-[10px]">
+              <thead className="bg-[#0D1117]/85 text-slate-400 uppercase text-[10px]">
                 <tr>
                   <th className="px-4 py-2.5">Label Sampel</th>
                   <th className="px-4 py-2.5">Kondisi</th>

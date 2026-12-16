@@ -25,12 +25,12 @@ export const ToastContainer: React.FC<{
       {toasts.map((t) => {
         const style =
           t.type === 'success'
-            ? 'border-emerald-500/40 bg-slate-900/95 text-emerald-200'
+            ? 'border-emerald-500/30 bg-[#121720] text-emerald-300'
             : t.type === 'warning'
-              ? 'border-amber-500/45 bg-slate-900/95 text-amber-200'
+              ? 'border-amber-500/35 bg-[#121720] text-amber-300'
               : t.type === 'error'
-                ? 'border-rose-500/50 bg-slate-900/95 text-rose-200'
-                : 'border-cyan-500/40 bg-slate-900/95 text-cyan-200';
+                ? 'border-rose-500/35 bg-[#121720] text-rose-300'
+                : 'border-blue-500/30 bg-[#121720] text-blue-300';
 
         const Icon =
           t.type === 'success'
@@ -89,14 +89,14 @@ export const ConfirmModal: React.FC<{
   if (!open) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/75 backdrop-blur-sm p-4">
-      <div className="w-full max-w-md rounded-2xl border border-slate-700 bg-slate-900 p-6 shadow-2xl space-y-4">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-sm p-4">
+      <div className="w-full max-w-md rounded-xl border border-white/[0.1] bg-[#121720] p-6 shadow-2xl space-y-4">
         <div className="flex items-start gap-3">
           <div
-            className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${
+            className={`w-9 h-9 rounded-lg flex items-center justify-center shrink-0 ${
               danger
-                ? 'bg-rose-500/15 border border-rose-500/35 text-rose-400'
-                : 'bg-cyan-500/15 border border-cyan-500/35 text-cyan-400'
+                ? 'bg-rose-500/12 border border-rose-500/25 text-rose-400'
+                : 'bg-blue-500/12 border border-blue-500/25 text-blue-400'
             }`}
           >
             <AlertTriangle className="w-5 h-5" />
@@ -122,8 +122,8 @@ export const ConfirmModal: React.FC<{
             onClick={onConfirm}
             className={`px-4 py-2 rounded-xl text-xs font-bold cursor-pointer ${
               danger
-                ? 'bg-rose-500 hover:bg-rose-400 text-white'
-                : 'bg-cyan-500 hover:bg-cyan-400 text-slate-950'
+                ? 'bg-rose-600 hover:bg-rose-500 text-white'
+                : 'bg-blue-600 hover:bg-blue-500 text-white'
             }`}
           >
             {confirmLabel}

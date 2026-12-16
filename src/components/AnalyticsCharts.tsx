@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+﻿import React, { useMemo, useState } from 'react';
 import {
   Activity,
   BarChart3,
@@ -144,7 +144,7 @@ export const AnalyticsCharts: React.FC<AnalyticsChartsProps> = ({
       <div className="glass-panel rounded-2xl px-5 py-3.5 flex flex-wrap items-center justify-between gap-3">
         <div>
           <h3 className="text-sm sm:text-base font-bold text-white flex items-center gap-2">
-            <BarChart3 className="w-4 h-4 text-cyan-400" />
+            <BarChart3 className="w-4 h-4 text-blue-400" />
             <span>Analitik Real-Time &amp; 7 Grafik Evaluasi</span>
           </h3>
           <p className="text-xs text-slate-400">
@@ -154,7 +154,7 @@ export const AnalyticsCharts: React.FC<AnalyticsChartsProps> = ({
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          <div className="flex items-center gap-1 bg-slate-950 p-1 rounded-xl border border-slate-800 text-xs">
+          <div className="flex items-center gap-1 bg-slate-950 p-1 rounded-xl border border-white/[0.08] text-xs">
             {(
               [
                 ['all', 'Semua'],
@@ -169,7 +169,7 @@ export const AnalyticsCharts: React.FC<AnalyticsChartsProps> = ({
                 onClick={() => setPeriod(val)}
                 className={`px-2.5 py-1 rounded-lg font-medium cursor-pointer transition-colors ${
                   period === val
-                    ? 'bg-cyan-500/20 text-cyan-300 border border-cyan-500/35'
+                    ? 'bg-blue-500/18 text-blue-300 border border-blue-500/30'
                     : 'text-slate-400 hover:text-slate-200'
                 }`}
               >
@@ -186,7 +186,7 @@ export const AnalyticsCharts: React.FC<AnalyticsChartsProps> = ({
             }}
             className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 cursor-pointer"
           >
-            <RotateCcw className="w-3.5 h-3.5 text-cyan-400" />
+            <RotateCcw className="w-3.5 h-3.5 text-blue-400" />
             <span>Reset Grafik</span>
           </button>
         </div>
@@ -199,7 +199,7 @@ export const AnalyticsCharts: React.FC<AnalyticsChartsProps> = ({
           <div className="flex items-center justify-between gap-2">
             <div>
               <h4 className="text-sm font-bold text-white flex items-center gap-2">
-                <Eye className="w-4 h-4 text-cyan-400" />
+                <Eye className="w-4 h-4 text-blue-400" />
                 <span>1. EAR Monitoring Chart</span>
               </h4>
               <p className="text-[11px] text-slate-400">
@@ -498,7 +498,7 @@ export const AnalyticsCharts: React.FC<AnalyticsChartsProps> = ({
           </div>
           <div className="h-56 w-full">
             {yawnChartData.length === 0 ? (
-              <div className="h-full rounded-xl border border-dashed border-slate-800 flex items-center justify-center text-xs text-slate-500">
+              <div className="h-full rounded-xl border border-dashed border-white/[0.08] flex items-center justify-center text-xs text-slate-500">
                 Tidak ada kejadian menguap pada rentang waktu yang dipilih.
               </div>
             ) : (

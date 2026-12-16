@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+﻿import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   Camera,
   Download,
@@ -259,7 +259,7 @@ export const DetectionVideoPlayer: React.FC<DetectionVideoPlayerProps> = ({
               {result.summary.videoName} • {result.summary.videoWidth}×
               {result.summary.videoHeight}
               {isDemoMode && (
-                <span className="ml-2 text-cyan-400 font-semibold">
+                <span className="ml-2 text-blue-400 font-semibold">
                   (Mode Demo Simulasi)
                 </span>
               )}
@@ -278,7 +278,7 @@ export const DetectionVideoPlayer: React.FC<DetectionVideoPlayerProps> = ({
             onClick={handleCapturePng}
             className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition-colors cursor-pointer"
           >
-            <Camera className="w-3.5 h-3.5 text-cyan-400" />
+            <Camera className="w-3.5 h-3.5 text-blue-400" />
             <span>Simpan Frame</span>
           </button>
 
@@ -286,7 +286,7 @@ export const DetectionVideoPlayer: React.FC<DetectionVideoPlayerProps> = ({
             <a
               href={result.annotatedVideoUrl}
               download={`eyetech_deteksi_${result.summary.videoName.replace(/\.[^.]+$/, '')}.webm`}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-cyan-500/15 hover:bg-cyan-500/25 text-cyan-300 border border-cyan-500/35 transition-colors"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-blue-500/12 hover:bg-blue-500/20 text-blue-300 border border-blue-500/30 transition-colors"
             >
               <Download className="w-3.5 h-3.5" />
               <span>Unduh Video (.webm)</span>
@@ -375,7 +375,7 @@ export const DetectionVideoPlayer: React.FC<DetectionVideoPlayerProps> = ({
             <button
               type="button"
               onClick={togglePlay}
-              className="flex items-center justify-center w-9 h-9 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold transition-colors cursor-pointer"
+              className="flex items-center justify-center w-9 h-9 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold transition-colors cursor-pointer"
             >
               {isPlaying ? (
                 <Pause className="w-4 h-4 fill-current" />
@@ -404,7 +404,7 @@ export const DetectionVideoPlayer: React.FC<DetectionVideoPlayerProps> = ({
               {formatTimeSec(currentTime)} / {formatTimeSec(duration)}
             </span>
 
-            <div className="hidden sm:flex items-center gap-1 ml-2 bg-slate-950 p-0.5 rounded-lg border border-slate-800">
+            <div className="hidden sm:flex items-center gap-1 ml-2 bg-slate-950 p-0.5 rounded-lg border border-white/[0.08]">
               {[0.5, 1, 1.5, 2].map((rate) => (
                 <button
                   key={rate}
@@ -412,7 +412,7 @@ export const DetectionVideoPlayer: React.FC<DetectionVideoPlayerProps> = ({
                   onClick={() => setPlaybackRate(rate)}
                   className={`px-2 py-0.5 rounded text-[11px] font-mono cursor-pointer ${
                     playbackRate === rate
-                      ? 'bg-cyan-500/20 text-cyan-300'
+                      ? 'bg-blue-500/18 text-blue-300'
                       : 'text-slate-400 hover:text-slate-200'
                   }`}
                 >
@@ -442,8 +442,8 @@ export const DetectionVideoPlayer: React.FC<DetectionVideoPlayerProps> = ({
                   }
                   className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border font-medium transition-colors cursor-pointer ${
                     active
-                      ? 'bg-cyan-500/15 text-cyan-300 border-cyan-500/35'
-                      : 'bg-slate-950 text-slate-500 border-slate-800 hover:text-slate-300'
+                      ? 'bg-blue-500/12 text-blue-300 border-blue-500/30'
+                      : 'bg-slate-950 text-slate-500 border-white/[0.08] hover:text-slate-300'
                   }`}
                 >
                   <Icon className="w-3 h-3" />
@@ -455,7 +455,7 @@ export const DetectionVideoPlayer: React.FC<DetectionVideoPlayerProps> = ({
         </div>
 
         {/* Legend Strip */}
-        <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-800/80 text-[11px] text-slate-400">
+        <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-white/[0.07] text-[11px] text-slate-400">
           <div className="flex items-center gap-4">
             <span className="inline-flex items-center gap-1.5">
               <span className="w-2.5 h-2.5 rounded-sm bg-rose-500" />
@@ -482,7 +482,7 @@ export const DetectionVideoPlayer: React.FC<DetectionVideoPlayerProps> = ({
                 MAR:{' '}
                 <strong
                   className={
-                    currentMetric.isMouthOpen ? 'text-amber-400' : 'text-cyan-400'
+                    currentMetric.isMouthOpen ? 'text-amber-400' : 'text-blue-400'
                   }
                 >
                   {currentMetric.faceDetected ? currentMetric.mar.toFixed(3) : '---'}

@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+﻿import React, { useEffect, useState } from 'react';
 import {
   AlertTriangle,
   Bell,
@@ -141,12 +141,12 @@ export const StatsAndEventsPanel: React.FC<StatsAndEventsPanelProps> = ({
       >
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
           <div className="flex items-start gap-4">
-            <div className="w-14 h-14 rounded-2xl bg-slate-950/80 border border-slate-800 flex items-center justify-center shrink-0">
+            <div className="w-14 h-14 rounded-2xl bg-[#0D1117]/90 border border-white/[0.08] flex items-center justify-center shrink-0">
               {levelStyle.icon}
             </div>
             <div className="space-y-1.5">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-slate-950/80 border border-slate-800 text-cyan-300">
+                <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-[#0D1117]/90 border border-white/[0.08] text-blue-300">
                   {summary.sessionId}
                 </span>
                 <span
@@ -172,7 +172,7 @@ export const StatsAndEventsPanel: React.FC<StatsAndEventsPanelProps> = ({
                 {summary.classificationReasons.map((reason, idx) => (
                   <span
                     key={idx}
-                    className="text-[11px] px-2.5 py-0.5 rounded-lg bg-slate-950/75 border border-slate-800 text-slate-300"
+                    className="text-[11px] px-2.5 py-0.5 rounded-lg bg-[#0D1117]/85 border border-white/[0.08] text-slate-300"
                   >
                     • {reason}
                   </span>
@@ -235,9 +235,9 @@ export const StatsAndEventsPanel: React.FC<StatsAndEventsPanelProps> = ({
         <div className="glass-card glass-card-hover rounded-2xl p-4 space-y-1">
           <div className="flex items-center justify-between text-slate-400 text-xs">
             <span>Rata-rata EAR</span>
-            <Eye className="w-4 h-4 text-cyan-400" />
+            <Eye className="w-4 h-4 text-blue-400" />
           </div>
-          <div className="text-xl font-mono font-extrabold text-cyan-300">
+          <div className="text-xl font-mono font-extrabold text-blue-300">
             {summary.avgEar.toFixed(3)}
           </div>
           <div className="text-[11px] font-mono text-slate-500">
@@ -415,7 +415,7 @@ export const StatsAndEventsPanel: React.FC<StatsAndEventsPanelProps> = ({
                 yawnMinDurationSec: yawnMinDur,
               })
             }
-            className="px-4 py-2 rounded-xl text-xs font-bold bg-cyan-500 hover:bg-cyan-400 text-slate-950 disabled:opacity-35 cursor-pointer shrink-0"
+            className="px-4 py-2 rounded-xl text-xs font-bold bg-blue-600 hover:bg-blue-500 text-white disabled:opacity-35 cursor-pointer shrink-0"
           >
             Terapkan Ulang
           </button>
@@ -425,7 +425,7 @@ export const StatsAndEventsPanel: React.FC<StatsAndEventsPanelProps> = ({
       {/* Log Kejadian & Galeri Snapshot */}
       <div className="grid grid-cols-1 xl:grid-cols-12 gap-5">
         <div className="xl:col-span-7 glass-panel rounded-2xl overflow-hidden">
-          <div className="px-5 py-3.5 border-b border-slate-800">
+          <div className="px-5 py-3.5 border-b border-white/[0.08]">
             <h3 className="text-sm font-bold text-white">
               Log Kejadian Indikasi Kantuk ({events.length})
             </h3>
@@ -439,7 +439,7 @@ export const StatsAndEventsPanel: React.FC<StatsAndEventsPanelProps> = ({
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs">
-                <thead className="bg-slate-950/70 text-slate-400 uppercase text-[10px]">
+                <thead className="bg-[#0D1117]/85 text-slate-400 uppercase text-[10px]">
                   <tr>
                     <th className="px-4 py-2.5">Kejadian</th>
                     <th className="px-4 py-2.5">Waktu</th>
@@ -479,7 +479,7 @@ export const StatsAndEventsPanel: React.FC<StatsAndEventsPanelProps> = ({
                         {ev.metricUnit} {ev.peakValue}
                       </td>
                       <td className="px-4 py-2.5 text-right">
-                        <span className="inline-flex items-center gap-1 text-cyan-400 font-semibold">
+                        <span className="inline-flex items-center gap-1 text-blue-400 font-semibold">
                           <PlayCircle className="w-3.5 h-3.5" />
                           Lompat
                         </span>
@@ -495,7 +495,7 @@ export const StatsAndEventsPanel: React.FC<StatsAndEventsPanelProps> = ({
         <div className="xl:col-span-5 glass-panel rounded-2xl p-5 space-y-3">
           <h3 className="text-sm font-bold text-white">Bukti Snapshot Deteksi</h3>
           {events.filter((e) => e.snapshotDataUrl).length === 0 ? (
-            <div className="rounded-xl border border-dashed border-slate-800 p-8 text-center text-xs text-slate-500">
+            <div className="rounded-xl border border-dashed border-white/[0.08] p-8 text-center text-xs text-slate-500">
               Snapshot bukti otomatis tersimpan saat analisis video mendeteksi kejadian.
             </div>
           ) : (
@@ -507,7 +507,7 @@ export const StatsAndEventsPanel: React.FC<StatsAndEventsPanelProps> = ({
                   <div
                     key={ev.id}
                     onClick={() => onSeekTo(ev.startTime)}
-                    className="group rounded-xl overflow-hidden border border-slate-800 hover:border-cyan-500/50 bg-slate-950 cursor-pointer"
+                    className="group rounded-xl overflow-hidden border border-white/[0.08] hover:border-cyan-500/50 bg-slate-950 cursor-pointer"
                   >
                     <div className="relative aspect-video overflow-hidden">
                       <img
@@ -519,14 +519,14 @@ export const StatsAndEventsPanel: React.FC<StatsAndEventsPanelProps> = ({
                         href={ev.snapshotDataUrl}
                         download={`eyetech_${ev.id}.jpg`}
                         onClick={(e) => e.stopPropagation()}
-                        className="absolute top-1.5 right-1.5 p-1 rounded bg-slate-950/80 text-slate-200 hover:text-cyan-300"
+                        className="absolute top-1.5 right-1.5 p-1 rounded bg-[#0D1117]/90 text-slate-200 hover:text-blue-300"
                       >
                         <Download className="w-3 h-3" />
                       </a>
                     </div>
                     <div className="p-2 flex items-center justify-between text-[10px] font-mono">
                       <span className="text-slate-300">@{formatTimeSec(ev.startTime)}</span>
-                      <span className="text-cyan-300 font-bold">
+                      <span className="text-blue-300 font-bold">
                         {ev.metricUnit} {ev.peakValue}
                       </span>
                     </div>

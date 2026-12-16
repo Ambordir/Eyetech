@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+﻿import React, { useEffect, useState } from 'react';
 import {
   Download,
   Eye,
@@ -77,7 +77,7 @@ export const ReportsView: React.FC<ReportsViewProps> = ({
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
             <h2 className="text-lg font-extrabold text-white flex items-center gap-2">
-              <FileText className="w-5 h-5 text-cyan-400" />
+              <FileText className="w-5 h-5 text-blue-400" />
               <span>PDF Report Generator (4 Halaman Resmi)</span>
             </h2>
             <p className="text-xs sm:text-sm text-slate-400 mt-0.5">
@@ -111,7 +111,7 @@ export const ReportsView: React.FC<ReportsViewProps> = ({
               type="button"
               disabled={!selectedResult || isGenerating}
               onClick={handleGeneratePreview}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold bg-cyan-500/15 hover:bg-cyan-500/25 text-cyan-300 border border-cyan-500/40 cursor-pointer disabled:opacity-40"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold bg-blue-500/12 hover:bg-blue-500/20 text-blue-300 border border-blue-500/35 cursor-pointer disabled:opacity-40"
             >
               <Eye className="w-4 h-4" />
               <span>{isGenerating ? 'Menyusun PDF...' : 'Generate & Preview PDF'}</span>
@@ -157,7 +157,7 @@ export const ReportsView: React.FC<ReportsViewProps> = ({
               key={p.page}
               className="glass-card glass-card-hover rounded-xl p-3.5 space-y-1"
             >
-              <div className="text-[10px] font-mono font-bold text-cyan-400 uppercase">
+              <div className="text-[10px] font-mono font-bold text-blue-400 uppercase">
                 {p.page}
               </div>
               <div className="font-bold text-white">{p.title}</div>
@@ -168,7 +168,7 @@ export const ReportsView: React.FC<ReportsViewProps> = ({
 
         {/* PDF Preview Pane */}
         {!selectedResult ? (
-          <div className="rounded-2xl border border-dashed border-slate-800 p-12 text-center space-y-3">
+          <div className="rounded-2xl border border-dashed border-white/[0.08] p-12 text-center space-y-3">
             <FileText className="w-10 h-10 text-slate-600 mx-auto" />
             <p className="text-sm font-semibold text-slate-300">
               Belum Ada Sesi untuk Dibuatkan Laporan PDF
@@ -180,7 +180,7 @@ export const ReportsView: React.FC<ReportsViewProps> = ({
             <button
               type="button"
               onClick={onRunDemo}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold bg-cyan-500/15 text-cyan-300 border border-cyan-500/35 cursor-pointer"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold bg-blue-500/12 text-blue-300 border border-blue-500/30 cursor-pointer"
             >
               <Sparkles className="w-4 h-4" />
               <span>Jalankan Demo Simulasi</span>
@@ -196,7 +196,7 @@ export const ReportsView: React.FC<ReportsViewProps> = ({
               <button
                 type="button"
                 onClick={handleDownload}
-                className="text-cyan-400 hover:underline font-semibold cursor-pointer"
+                className="text-blue-400 hover:underline font-semibold cursor-pointer"
               >
                 Unduh file .pdf →
               </button>
@@ -208,9 +208,9 @@ export const ReportsView: React.FC<ReportsViewProps> = ({
             />
           </div>
         ) : (
-          <div className="rounded-2xl border border-slate-800 bg-slate-950/60 p-10 text-center space-y-3">
+          <div className="rounded-2xl border border-white/[0.08] bg-[#0D1117]/80 p-10 text-center space-y-3">
             <p className="text-sm font-semibold text-white">
-              Sesi Terpilih: <span className="font-mono text-cyan-300">{selectedResult.summary.sessionId}</span>
+              Sesi Terpilih: <span className="font-mono text-blue-300">{selectedResult.summary.sessionId}</span>
             </p>
             <p className="text-xs text-slate-400">
               {selectedResult.summary.videoName} • Status:{' '}
@@ -221,7 +221,7 @@ export const ReportsView: React.FC<ReportsViewProps> = ({
               <button
                 type="button"
                 onClick={handleGeneratePreview}
-                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold bg-cyan-500/15 hover:bg-cyan-500/25 text-cyan-300 border border-cyan-500/35 cursor-pointer"
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold bg-blue-500/12 hover:bg-blue-500/20 text-blue-300 border border-blue-500/30 cursor-pointer"
               >
                 <Eye className="w-4 h-4" />
                 <span>Generate &amp; Preview PDF</span>
@@ -229,7 +229,7 @@ export const ReportsView: React.FC<ReportsViewProps> = ({
               <button
                 type="button"
                 onClick={handleDownload}
-                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold bg-gradient-to-r from-cyan-500 to-blue-600 text-slate-950 cursor-pointer"
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold bg-blue-600 hover:bg-blue-500 text-slate-950 cursor-pointer"
               >
                 <Download className="w-4 h-4" />
                 <span>Langsung Unduh PDF</span>
